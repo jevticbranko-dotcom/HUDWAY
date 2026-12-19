@@ -3,6 +3,7 @@ package com.example.hud;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.location.LocationListener;
@@ -12,6 +13,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Toast;
 
 public class MainActivity extends Activity implements LocationListener {
 
@@ -67,6 +69,18 @@ public class MainActivity extends Activity implements LocationListener {
 
         hud = new HudView(this);
         setContentView(hud);
+
+        // dugi dodir na ekran otvara upravljanje mapama
+        hud.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                startActivity(new Intent(MainActivity.this, MapManagerActivity.class));
+                return true;
+            }
+        });
+        if (savedInstanceState == null) {
+            Toast.makeText(this, "Dugi dodir na ekran otvara mape", Toast.LENGTH_LONG).show();
+        }
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
     }

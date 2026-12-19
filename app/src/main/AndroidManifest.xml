@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Na Androidu 4.3 i starijem potrebna je za upis u folder aplikacije na memoriji -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="18" />
     <uses-feature
         android:name="android.hardware.location.gps"
         android:required="false" />
@@ -21,5 +26,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".MapManagerActivity"
+            android:exported="false"
+            android:label="Mape"
+            android:theme="@android:style/Theme.Holo" />
     </application>
 </manifest>
